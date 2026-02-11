@@ -25,6 +25,8 @@
 	remote = yellow italic
 [diff]
 	colorMoved = default
+[core]
+	editor = {{EDITOR}}
 [user]
 	name = {{USER_NAME}}
 	email = {{USER_EMAIL}}

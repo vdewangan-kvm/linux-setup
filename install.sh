@@ -257,12 +257,20 @@ install_git_config() {
     print_header "Installing Git Configuration"
 
     if [[ "$DRY_RUN" == true ]]; then
-        print_info "Would configure git (user.name, user.email)"
+        print_info "Would configure git (user.name, user.email, core.editor)"
         return
     fi
 
     local git_name=""
     local git_email=""
+    local git_editor="vim"
+
+    # Detect preferred editor (nvim > vim)
+    if check_command nvim; then
+        git_editor="nvim"
+    elif check_command vim; then
+        git_editor="vim"
+    fi
 
     if [[ "$INTERACTIVE" == true ]]; then
         read -p "Enter your Git user name: " git_name
@@ -276,12 +284,13 @@ install_git_config() {
     # Generate .gitconfig from template
     sed -e "s/{{USER_NAME}}/$git_name/g" \
         -e "s/{{USER_EMAIL}}/$git_email/g" \
+        -e "s/{{EDITOR}}/$git_editor/g" \
         "$DOTFILES_DIR/git/gitconfig.template" > "$HOME/.gitconfig.new"
 
     backup_file "$HOME/.gitconfig"
     mv "$HOME/.gitconfig.new" "$HOME/.gitconfig"
 
-    print_success "Git configured: $git_name <$git_email>"
+    print_success "Git configured: $git_name <$git_email>, editor: $git_editor"
 }
 
 show_manual_steps() {
