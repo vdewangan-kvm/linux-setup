@@ -1,0 +1,31 @@
+return {
+  -- The jukit plugin
+  -- {
+  --   "luk400/vim-jukit",
+  --   ft = { "jupyter", "julia" },
+  --   config = function()
+  --     -- Required for vim-jukit to work with Neovim
+  --     vim.g.python3_host_prog = vim.fn.exepath("python3")
+  --     -- Configure default shell command
+  --     -- For example, to use with a Julia kernel:
+  --     vim.g.jukit_shell_cmd = 'ipython'
+  --     vim.g._jukit_python_os_cmd = 'python'
+  --   end,
+  --   build = "pip install ipython jupytext",
+  --   cmd = { "Jukit", "JukitStart", "JukitStop" },
+  --   dependencies = {
+  --     "goerz/jupytext.nvim",
+  --   },
+  -- },
+  --
+  -- -- Also include jupytext.nvim as a dependency
+  -- {
+  --   "goerz/jupytext.nvim",
+  --   config = function()
+  --     require("jupytext").setup({
+  --       -- Add any custom jupytext configuration here if needed
+  --     })
+  --   end,
+  -- },
+}
+

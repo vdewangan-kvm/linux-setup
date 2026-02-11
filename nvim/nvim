@@ -1,0 +1,7 @@
+-- ~/.config/nvim/lua/user/options.lua
+return {
+  opt = {
+    -- Set the shell used for terminal commands and :terminal
+    shell = "/bin/zsh",
+  },
+}

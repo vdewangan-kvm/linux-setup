@@ -1,0 +1,30 @@
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+
+[color]
+	ui = auto
+[color "diff"]
+	meta = yellow italic
+	frag = magenta bold
+	old = red
+	new = green
+	commit = yellow bold italic
+[color "status"]
+	header = white italic
+	branch = cyan bold
+	added = green
+	changed = yellow
+	untracked = red italic
+[color "branch"]
+	current = cyan bold
+	local = green
+	remote = yellow italic
+[diff]
+	colorMoved = default
+[user]
+	name = {{USER_NAME}}
+	email = {{USER_EMAIL}}
